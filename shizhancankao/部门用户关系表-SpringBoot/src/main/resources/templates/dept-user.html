@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>部门-用户关系表</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <h1 class="page-title">部门-用户关系表</h1>
+    <p class="page-sub">
+        共 <strong th:text="${deptCount}">3</strong> 个部门 ·
+        共 <strong th:text="${userCount}">8</strong> 名用户
+    </p>
+
+    <!-- 每个部门一块：部门信息 + 该部门下的用户列表 -->
+    <section class="dept-card" th:each="dept : ${departments}"
+             th:attr="data-dept-id=${dept.deptId}">
+        <header class="dept-head">
+            <span>部门ID: <em th:text="${dept.deptId}">1</em></span>
+            <span class="divider">|</span>
+            <span>部门名称&nbsp;<em th:text="${dept.deptName}">亚太研发部1</em></span>
+        </header>
+
+        <p class="dept-address">
+            部门地址：<span th:text="${dept.deptAddress}">黄埔工业园区12栋1905</span>
+        </p>
+
+        <table class="user-table">
+            <thead>
+            <tr>
+                <th class="col-id">用户ID</th>
+                <th class="col-name">姓名</th>
+                <th class="col-gender">性别</th>
+                <th class="col-email">邮箱</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${dept.users}">
+                <td class="col-id" th:text="${user.userId}">30</td>
+                <td class="col-name" th:text="${user.userName}">test034</td>
+                <td class="col-gender" th:text="${user.gender}">男</td>
+                <td class="col-email" th:text="${user.email}">test02@123.com</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(dept.users)}">
+                <td colspan="4" class="empty">该部门暂无用户</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <p class="page-foot">数据来源：H2 内存数据库 · Spring Data JPA + Thymeleaf 渲染</p>
+</main>
+</body>
+</html>

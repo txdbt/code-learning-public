@@ -1,0 +1,144 @@
+:root {
+    --blue-band: #dbe9f4;
+    --blue-line: #c9dded;
+    --green-head: #e8f5e9;
+    --green-text: #2e7d32;
+    --border: #d9dde3;
+    --text: #2b3440;
+    --muted: #6b7684;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7fa;
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 20px 56px;
+}
+
+.page-title {
+    margin: 0 0 6px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.page-sub {
+    margin: 0 0 26px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.page-sub strong {
+    color: #2f6fb0;
+    font-weight: 600;
+}
+
+.dept-card {
+    margin-bottom: 22px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(20, 40, 70, .06);
+    overflow: hidden;
+}
+
+.dept-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--blue-band);
+    border-bottom: 1px solid var(--blue-line);
+    color: #24567f;
+    font-size: 15px;
+}
+
+.dept-head em {
+    font-style: normal;
+    font-weight: 600;
+    color: #1f4e79;
+}
+
+.divider {
+    color: #9db6cb;
+}
+
+.dept-address {
+    margin: 0;
+    padding: 12px 16px 8px;
+    color: #4a5663;
+    font-size: 14px;
+}
+
+.user-table {
+    width: calc(100% - 32px);
+    margin: 4px 16px 16px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.user-table th {
+    padding: 9px 24px;
+    background: var(--green-head);
+    color: var(--green-text);
+    font-weight: 600;
+    text-align: left;
+    border: 1px solid #dcecdf;
+}
+
+.user-table td {
+    padding: 9px 24px;
+    border: 1px solid var(--border);
+    color: #37414d;
+}
+
+.user-table tbody tr:nth-child(even) td {
+    background: #fbfcfd;
+}
+
+.user-table tbody tr:hover td {
+    background: #f2f7fd;
+}
+
+.col-id {
+    width: 20%;
+}
+
+.col-name {
+    width: 24%;
+}
+
+.col-gender {
+    width: 14%;
+}
+
+.col-email {
+    width: 42%;
+}
+
+.empty {
+    padding: 18px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.page-foot {
+    margin-top: 28px;
+    text-align: center;
+    color: #98a2ae;
+    font-size: 12px;
+}
